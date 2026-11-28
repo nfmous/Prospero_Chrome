@@ -2,22 +2,11 @@
 
 Opens Path of Exile 1 trade searches in Prospero only when you choose to. The extension asks for each link by default. Its settings page has an optional automatic mode. Path of Exile 2 links continue to open in the browser until Prospero supports PoE 2.
 
-## Install for development
+## Install from GitHub in Chrome
 
-1. Use a Prospero build with native trade-link support (`--native-messaging`).
-2. Open your browser's extensions page and enable Developer mode. Load this repository as an unpacked extension.
-3. Copy the extension ID shown on the extensions page.
-4. Run the registration script in PowerShell, for example:
+Follow the [Chrome installation tutorial](INSTALL_CHROME.md). It uses Chrome's **Load unpacked** feature and does not require the Chrome Web Store.
 
-   ```powershell
-   .\register-host.ps1 -Browser Chrome -ExtensionId YOUR_EXTENSION_ID -ProsperoPath 'C:\path\to\Prospero.exe'
-   ```
-
-   Use `Edge` or `Brave` for those browsers. This registers a per-user native messaging host; Prospero does not become the default browser.
-
-5. Open a `https://www.pathofexile.com/trade/search/...` link. Choose **Open in Prospero** or **Stay in browser**. Automatic mode is available on the prompt and in extension settings.
-
-The browser and Prospero must use the same Windows user account. The native host manifest points to the exact executable path supplied above; rerun the script if that path changes. For a store release, use its published extension ID when registering the host.
+For Edge or Brave development, use the same extension folder and run `register-host.ps1` with `-Browser Edge` or `-Browser Brave`.
 
 ## Scope
 

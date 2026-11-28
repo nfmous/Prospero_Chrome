@@ -9,7 +9,8 @@ $folder = Join-Path $env:LOCALAPPDATA 'Prospero\NativeMessaging'
 New-Item -ItemType Directory -Force -Path $folder | Out-Null
 $manifestPath = Join-Path $folder "$hostName-$Browser.json"
 $manifest = @{ name=$hostName; description='Prospero trade link receiver'; path=(Resolve-Path -LiteralPath $ProsperoPath).Path; type='stdio'; allowed_origins=@("chrome-extension://$ExtensionId/") }
-$manifest | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath $manifestPath -Encoding utf8
+$json = $manifest | ConvertTo-Json -Depth 3
+[IO.File]::WriteAllText($manifestPath, $json, [Text.UTF8Encoding]::new($false))
 $vendor = switch ($Browser) { Chrome {'Google\Chrome'} Edge {'Microsoft\Edge'} Brave {'BraveSoftware\Brave-Browser'} }
 $key = "HKCU:\Software\$vendor\NativeMessagingHosts\$hostName"
 New-Item -Path $key -Force | Out-Null
